@@ -1,0 +1,7 @@
+role Gerente_Regional_Interior
+	modelPermission: read
+
+	tablePermission dPerfilDemografico = [tipo_cidade] IN {"Suburban", "Rural"}
+
+	annotation PBI_Id = 214768a1f0b24bd0bfcf85e68b715c1c
+

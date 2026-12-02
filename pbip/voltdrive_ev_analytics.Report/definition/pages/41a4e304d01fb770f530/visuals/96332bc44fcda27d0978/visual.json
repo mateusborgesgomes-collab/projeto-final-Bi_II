@@ -1,0 +1,271 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "96332bc44fcda27d0978",
+  "position": {
+    "x": 960.24442311835321,
+    "y": 462.07250435770385,
+    "z": 2002,
+    "height": 416.34657944730606,
+    "width": 912.11187058109249,
+    "tabOrder": 2002
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dPerfilDemografico"
+                    }
+                  },
+                  "Property": "Faixa_Etaria"
+                }
+              },
+              "queryRef": "dPerfilDemografico.Faixa_Etaria",
+              "nativeQueryRef": "Faixa_Etaria",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dPerfilDemografico"
+                    }
+                  },
+                  "Property": "tipo_cidade"
+                }
+              },
+              "queryRef": "dPerfilDemografico.tipo_cidade",
+              "nativeQueryRef": "tipo_cidade",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dPerfilDemografico"
+                    }
+                  },
+                  "Property": "genero"
+                }
+              },
+              "queryRef": "dPerfilDemografico.genero",
+              "nativeQueryRef": "genero",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total Entrevistados"
+                }
+              },
+              "queryRef": "_Medidas.Total Entrevistados",
+              "nativeQueryRef": "Total Entrevistados"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total Comprara EV"
+                }
+              },
+              "queryRef": "_Medidas.Total Comprara EV",
+              "nativeQueryRef": "Total Comprara EV"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa Intencao Compra %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa Intencao Compra %",
+              "nativeQueryRef": "Taxa Intencao Compra %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Media Renda Anual USD"
+                }
+              },
+              "queryRef": "_Medidas.Media Renda Anual USD",
+              "nativeQueryRef": "Media Renda Anual USD"
+            }
+          ]
+        }
+      }
+    },
+    "expansionStates": [
+      {
+        "roles": [
+          "Rows"
+        ],
+        "levels": [
+          {
+            "queryRefs": [
+              "dPerfilDemografico.tipo_cidade"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dPerfilDemografico"
+                    }
+                  },
+                  "Property": "tipo_cidade"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
+              "dPerfilDemografico.genero"
+            ],
+            "isCollapsed": true,
+            "isPinned": true
+          }
+        ],
+        "root": {}
+      }
+    ],
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "9316219b3eb65ecd9890",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dPerfilDemografico"
+              }
+            },
+            "Property": "tipo_cidade"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "eb12228eb53540f47ce4",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dPerfilDemografico"
+              }
+            },
+            "Property": "Faixa_Etaria"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "babf51577da72c550ed9",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dPerfilDemografico"
+              }
+            },
+            "Property": "genero"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f25ca8efc094431fe189",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Total Entrevistados"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "817384edf38217fbaf1c",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Total Comprara EV"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "92607ff1f76690c81e55",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Taxa Intencao Compra %"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "b8e8b9c9d10fb14437a6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Media Renda Anual USD"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

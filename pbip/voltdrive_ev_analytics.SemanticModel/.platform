@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "voltdrive_ev_analytics"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "8bea7b60-ec53-456a-96b1-dbc1b38f427d"
+  }
+}

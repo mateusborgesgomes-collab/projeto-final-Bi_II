@@ -1,0 +1,75 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "93d2fc0a97bce554dd22",
+  "position": {
+    "x": 1338,
+    "y": 818,
+    "z": 11000,
+    "height": 262,
+    "width": 582,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "donutChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dVeiculoAtual"
+                    }
+                  },
+                  "Property": "tipo_veiculo_atual"
+                }
+              },
+              "queryRef": "dVeiculoAtual.tipo_veiculo_atual",
+              "nativeQueryRef": "tipo_veiculo_atual",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Total Comprara EV"
+                }
+              },
+              "queryRef": "_Medidas.Total Comprara EV",
+              "nativeQueryRef": "Total Comprara EV"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "_Medidas"
+                  }
+                },
+                "Property": "Total Comprara EV"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

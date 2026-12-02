@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5d2c73ab06f48c7bad3e",
+  "position": {
+    "x": 0,
+    "y": 577.5906304471298,
+    "z": 3000,
+    "height": 170.87056150727588,
+    "width": 608.87678959634934,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa Conversao com Subsidio %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa Conversao com Subsidio %",
+              "nativeQueryRef": "Taxa Conversao com Subsidio %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

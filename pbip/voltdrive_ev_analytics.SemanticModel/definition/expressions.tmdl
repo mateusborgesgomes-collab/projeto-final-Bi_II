@@ -1,0 +1,29 @@
+expression stg_EV =
+		let
+		    Fonte = Excel.Workbook(File.Contents("C:\Users\mateu\OneDrive\Área de Trabalho\Dados_EV_Organizados_com_data.xlsx"), null, true),
+		    Dados_Organizados_Sheet = Fonte{[Item="Dados_Organizados",Kind="Sheet"]}[Data],
+		    #"Cabeçalhos Promovidos" = Table.PromoteHeaders(Dados_Organizados_Sheet, [PromoteAllScalars=true]),
+		    #"Tipo Alterado" = Table.TransformColumnTypes(#"Cabeçalhos Promovidos",{{"id", Int64.Type}, {"Age", Int64.Type}, {"Gender", type text}, {"City_Type", type text}, {"Annual_Income_USD", Int64.Type}, {"Current_Car_Type", type text}, {"Number_of_Cars_Owned", Int64.Type}, {"Daily_Commute_km", type number}, {"Home_Charging_Possible", type text}, {"Charging_Stations_Near_Home", Int64.Type}, {"Charging_Stations_Near_Work", Int64.Type}, {"Environmental_Concern_Level", Int64.Type}, {"Range_Anxiety_Level", type text}, {"Subsidy_Available", type text}, {"Will_Buy_EV", type text}, {"Data_Resposta", type date}}),
+		    #"Duplicatas Removidas" = Table.Distinct(#"Tipo Alterado", {"id"}),
+		    #"Linhas Filtradas" = Table.SelectRows(#"Duplicatas Removidas", each [Will_Buy_EV] <> null and [Will_Buy_EV] <> ""),
+		    #"Personalização Adicionada" = Table.AddColumn(#"Linhas Filtradas", "Faixa_Etaria", each if [Age] < 35 then "25 a 34 anos (Jovem)"
+		else if [Age] < 50 then "35 a 49 anos (Adulto)"
+		else if [Age] < 60 then "50 a 59 anos (Sênior)"
+		else "60+ anos (Maduro)"),
+		    #"Personalização Adicionada1" = Table.AddColumn(#"Personalização Adicionada", "Perfil_Deslocamento", each if [Daily_Commute_km] <= 20 then "Curto (até 20 km/dia)"
+		else if [Daily_Commute_km] <= 45 then "Médio (21 a 45 km/dia)"
+		else "Longo (> 45 km/dia)"),
+		    #"Personalização Adicionada2" = Table.AddColumn(#"Personalização Adicionada1", "Perfil_Ambiental", each if [Environmental_Concern_Level] <= 2 then "Baixa Preocupação (1-2)"
+		else if [Environmental_Concern_Level] = 3 then "Moderada (3)"
+		else "Alta Preocupação (4-5)"),
+		    #"Personalização Adicionada3" = Table.AddColumn(#"Personalização Adicionada2", "Flag_Compra_EV", each if [Will_Buy_EV] = "Yes" then 1 else 0),
+		    #"Tipo Alterado1" = Table.TransformColumnTypes(#"Personalização Adicionada3",{{"Flag_Compra_EV", Int64.Type}}),
+		    #"Colunas Renomeadas" = Table.RenameColumns(#"Tipo Alterado1",{{"id", "id_resposta"}, {"Age", "Idade"}, {"Gender", "genero"}, {"City_Type", "tipo_cidade"}, {"Annual_Income_USD", "renda_anual_usd"}, {"Current_Car_Type", "tipo_veiculo_atual"}, {"Number_of_Cars_Owned", "qtd_carros"}, {"Daily_Commute_km", "deslocamento_diario_km"}, {"Home_Charging_Possible", "carregamento_casa"}, {"Charging_Stations_Near_Home", "estacoes_perto_casa"}, {"Charging_Stations_Near_Work", "estacoes_perto_trabalho"}, {"Environmental_Concern_Level", "nivel_conciencia_ambiental"}, {"Range_Anxiety_Level", "ansiedade_autonomia"}, {"Subsidy_Available", "subsidio_disponivel"}, {"Will_Buy_EV", "intencao_compra_ev"}})
+		in
+		    #"Colunas Renomeadas"
+	lineageTag: 3f1fd85f-9001-412f-9456-ab557fa2d5bf
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

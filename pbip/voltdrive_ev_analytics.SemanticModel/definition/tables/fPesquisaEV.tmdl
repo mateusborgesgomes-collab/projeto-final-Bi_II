@@ -1,0 +1,142 @@
+table fPesquisaEV
+	lineageTag: 651a7ef9-9442-4c59-9cb6-aaeafa43e883
+
+	column id_resposta
+		dataType: int64
+		formatString: 0
+		lineageTag: ed9d58d4-def3-4aad-bb56-0c4f33a83168
+		summarizeBy: sum
+		sourceColumn: id_resposta
+
+		annotation SummarizationSetBy = Automatic
+
+	column Idade
+		dataType: int64
+		formatString: 0
+		lineageTag: dcf3ac5c-9cc5-475e-87ff-c9d43a2f34cf
+		summarizeBy: sum
+		sourceColumn: Idade
+
+		annotation SummarizationSetBy = Automatic
+
+	column renda_anual_usd
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b77eb4b-4f65-4bb5-85f7-e33b900b2e6c
+		summarizeBy: sum
+		sourceColumn: renda_anual_usd
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd_carros
+		dataType: int64
+		formatString: 0
+		lineageTag: efce84e8-d521-4609-918a-8f16807fec1a
+		summarizeBy: sum
+		sourceColumn: qtd_carros
+
+		annotation SummarizationSetBy = Automatic
+
+	column deslocamento_diario_km
+		dataType: double
+		lineageTag: 2d14a13f-27af-4a85-b947-66f34c871c2c
+		summarizeBy: sum
+		sourceColumn: deslocamento_diario_km
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column estacoes_perto_casa
+		dataType: int64
+		formatString: 0
+		lineageTag: f749ee24-90ab-49e8-a486-495ef054696d
+		summarizeBy: sum
+		sourceColumn: estacoes_perto_casa
+
+		annotation SummarizationSetBy = Automatic
+
+	column estacoes_perto_trabalho
+		dataType: int64
+		formatString: 0
+		lineageTag: 934a7a1c-5d42-4092-aeca-564726c2a497
+		summarizeBy: sum
+		sourceColumn: estacoes_perto_trabalho
+
+		annotation SummarizationSetBy = Automatic
+
+	column nivel_conciencia_ambiental
+		dataType: int64
+		formatString: 0
+		lineageTag: 644ecd15-7351-4e61-b502-cbdeace20b32
+		summarizeBy: sum
+		sourceColumn: nivel_conciencia_ambiental
+
+		annotation SummarizationSetBy = Automatic
+
+	column Data_Resposta
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0227d7f1-0120-4d5d-840f-9b1793af41f6
+		summarizeBy: none
+		sourceColumn: Data_Resposta
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Flag_Compra_EV
+		dataType: int64
+		formatString: 0
+		lineageTag: 7eeacd93-e989-458a-835e-f719b389f588
+		summarizeBy: sum
+		sourceColumn: Flag_Compra_EV
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Perfil
+		dataType: int64
+		formatString: 0
+		lineageTag: 945ceb10-2d34-4a69-aed6-27e179a80e50
+		summarizeBy: none
+		sourceColumn: SK_Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Veiculo
+		dataType: int64
+		formatString: 0
+		lineageTag: 8e838382-9f28-44b5-b794-d0abd21b5786
+		summarizeBy: none
+		sourceColumn: SK_Veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Infra
+		dataType: int64
+		formatString: 0
+		lineageTag: bb7569ae-c3e2-40cd-8be8-ed528fd427ee
+		summarizeBy: none
+		sourceColumn: SK_Infra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fPesquisaEV = m
+		mode: import
+		source =
+				let
+				    Fonte = stg_EV,
+				    #"Consultas Mescladas" = Table.NestedJoin(Fonte, {"tipo_cidade", "genero", "Faixa_Etaria"}, dPerfilDemografico, {"tipo_cidade", "genero", "Faixa_Etaria"}, "dPerfilDemografico", JoinKind.LeftOuter),
+				    #"dPerfilDemografico Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas", "dPerfilDemografico", {"SK_Perfil"}, {"SK_Perfil"}),
+				    #"Consultas Mescladas1" = Table.NestedJoin(#"dPerfilDemografico Expandido", {"tipo_veiculo_atual", "Perfil_Deslocamento"}, dVeiculoAtual, {"tipo_veiculo_atual", "Perfil_Deslocamento"}, "dVeiculoAtual", JoinKind.LeftOuter),
+				    #"dVeiculoAtual Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas1", "dVeiculoAtual", {"SK_Veiculo"}, {"SK_Veiculo"}),
+				    #"Consultas Mescladas2" = Table.NestedJoin(#"dVeiculoAtual Expandido", {"carregamento_casa", "ansiedade_autonomia", "subsidio_disponivel", "Perfil_Ambiental"}, dFatoresInfra, {"carregamento_casa", "ansiedade_autonomia", "subsidio_disponivel", "Perfil_Ambiental"}, "dFatoresInfra", JoinKind.LeftOuter),
+				    #"dFatoresInfra Expandido" = Table.ExpandTableColumn(#"Consultas Mescladas2", "dFatoresInfra", {"SK_Infra"}, {"SK_Infra"}),
+				    #"Outras Colunas Removidas" = Table.SelectColumns(#"dFatoresInfra Expandido",{"id_resposta", "Idade", "renda_anual_usd", "qtd_carros", "deslocamento_diario_km", "estacoes_perto_casa", "estacoes_perto_trabalho", "nivel_conciencia_ambiental", "Data_Resposta", "Flag_Compra_EV", "SK_Perfil", "SK_Veiculo", "SK_Infra"})
+				in
+				    #"Outras Colunas Removidas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "e9a708e9961261083846",
+  "position": {
+    "x": 1020.4101137899293,
+    "y": 125.14463659687812,
+    "z": 2000,
+    "height": 283.98205996983882,
+    "width": 734.0214261932274,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dPerfilDemografico"
+                    }
+                  },
+                  "Property": "Faixa_Etaria"
+                }
+              },
+              "queryRef": "dPerfilDemografico.Faixa_Etaria",
+              "nativeQueryRef": "Faixa_Etaria",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "5e596d3402512b05d7d2",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dPerfilDemografico"
+              }
+            },
+            "Property": "Faixa_Etaria"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

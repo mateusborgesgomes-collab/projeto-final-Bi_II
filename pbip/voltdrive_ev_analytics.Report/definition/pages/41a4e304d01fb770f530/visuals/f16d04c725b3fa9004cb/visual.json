@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f16d04c725b3fa9004cb",
+  "position": {
+    "x": 0,
+    "y": 462.07250435770385,
+    "z": 2001,
+    "height": 416.34657944730606,
+    "width": 880.825711431873,
+    "tabOrder": 2001
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "fPesquisaEV"
+                        }
+                      },
+                      "Property": "nivel_conciencia_ambiental"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(fPesquisaEV.nivel_conciencia_ambiental)",
+              "nativeQueryRef": "Soma de nivel_conciencia_ambiental"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa Intencao Compra %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa Intencao Compra %",
+              "nativeQueryRef": "Taxa Intencao Compra %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Aggregation": {
+                "Expression": {
+                  "Column": {
+                    "Expression": {
+                      "SourceRef": {
+                        "Entity": "fPesquisaEV"
+                      }
+                    },
+                    "Property": "nivel_conciencia_ambiental"
+                  }
+                },
+                "Function": 0
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "31e23110f440ef8cf7ae",
+        "field": {
+          "Aggregation": {
+            "Expression": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fPesquisaEV"
+                  }
+                },
+                "Property": "nivel_conciencia_ambiental"
+              }
+            },
+            "Function": 0
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "33b7800019797a3ac82d",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Medidas"
+              }
+            },
+            "Property": "Taxa Intencao Compra %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

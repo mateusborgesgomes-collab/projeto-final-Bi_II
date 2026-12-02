@@ -1,0 +1,16 @@
+relationship AutoDetected_113e452a-0545-4aff-8d0d-c3f95db8fb4d
+	fromColumn: fPesquisaEV.SK_Perfil
+	toColumn: dPerfilDemografico.SK_Perfil
+
+relationship AutoDetected_ba6cd30d-a136-403d-bd79-fbf7a2c59a4b
+	fromColumn: fPesquisaEV.SK_Veiculo
+	toColumn: dVeiculoAtual.SK_Veiculo
+
+relationship AutoDetected_54ab8dcc-2f53-4192-ba26-ed037a5dc9e9
+	fromColumn: fPesquisaEV.SK_Infra
+	toColumn: dFatoresInfra.SK_Infra
+
+relationship 9f964972-0fca-85af-49bd-4bf45961de19
+	fromColumn: fPesquisaEV.Data_Resposta
+	toColumn: dCalendario.Date
+

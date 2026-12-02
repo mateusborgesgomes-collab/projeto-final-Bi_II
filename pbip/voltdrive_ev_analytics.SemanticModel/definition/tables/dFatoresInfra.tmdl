@@ -1,0 +1,60 @@
+table dFatoresInfra
+	lineageTag: 94d24bcc-0bd5-4492-aca0-abc2f5e6fbeb
+
+	column carregamento_casa
+		dataType: string
+		lineageTag: 84520ae4-7d8e-486c-99d5-98358e72bb15
+		summarizeBy: none
+		sourceColumn: carregamento_casa
+
+		annotation SummarizationSetBy = Automatic
+
+	column ansiedade_autonomia
+		dataType: string
+		lineageTag: 14f2eb8f-986a-4711-8a6c-991784aa03da
+		summarizeBy: none
+		sourceColumn: ansiedade_autonomia
+
+		annotation SummarizationSetBy = Automatic
+
+	column subsidio_disponivel
+		dataType: string
+		lineageTag: 43e5fc68-5314-404a-b96b-a1b1d00a320e
+		summarizeBy: none
+		sourceColumn: subsidio_disponivel
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil_Ambiental
+		dataType: string
+		lineageTag: 9d874da0-89e7-4fe5-9cb6-50d407f12806
+		summarizeBy: none
+		sourceColumn: Perfil_Ambiental
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Infra
+		dataType: int64
+		formatString: 0
+		lineageTag: 7bbdd33d-0876-416e-b483-d98e591ceb56
+		summarizeBy: none
+		sourceColumn: SK_Infra
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dFatoresInfra = m
+		mode: import
+		source =
+				let
+				    Fonte = stg_EV,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"carregamento_casa", "ansiedade_autonomia", "subsidio_disponivel", "Perfil_Ambiental"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Duplicatas Removidas", "Índice", 0, 1, Int64.Type),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Índice Adicionado",{{"Índice", "SK_Infra"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

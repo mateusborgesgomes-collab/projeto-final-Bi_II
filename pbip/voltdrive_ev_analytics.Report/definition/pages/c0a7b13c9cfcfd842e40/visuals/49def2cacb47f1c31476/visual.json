@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "49def2cacb47f1c31476",
+  "position": {
+    "x": 0,
+    "y": 327.30135725337357,
+    "z": 2000,
+    "height": 178.090444387865,
+    "width": 608.87678959634934,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Indice Cobertura Recarga"
+                }
+              },
+              "queryRef": "_Medidas.Indice Cobertura Recarga",
+              "nativeQueryRef": "Indice Cobertura Recarga"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,52 @@
+table dPerfilDemografico
+	lineageTag: bffecafa-a4cc-4617-9c16-e81be1df90e4
+
+	column genero
+		dataType: string
+		lineageTag: 1e0db8df-3266-4d81-a14f-2191ee8412a3
+		summarizeBy: none
+		sourceColumn: genero
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_cidade
+		dataType: string
+		lineageTag: c7caac96-9c5a-4aa8-abca-40866401e24a
+		summarizeBy: none
+		sourceColumn: tipo_cidade
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faixa_Etaria
+		dataType: string
+		lineageTag: 9d7d26a8-a9d9-48e6-b7c7-86a4ccf8b6d0
+		summarizeBy: none
+		sourceColumn: Faixa_Etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Perfil
+		dataType: int64
+		formatString: 0
+		lineageTag: 182a62b4-40b8-406e-ae54-e3e1b7212ca2
+		summarizeBy: none
+		sourceColumn: SK_Perfil
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dPerfilDemografico = m
+		mode: import
+		source =
+				let
+				    Fonte = stg_EV,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"genero", "tipo_cidade", "Faixa_Etaria"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Duplicatas Removidas", "Índice", 0, 1, Int64.Type),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Índice Adicionado",{{"Índice", "SK_Perfil"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

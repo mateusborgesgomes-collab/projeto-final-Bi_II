@@ -1,0 +1,77 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6e43ef608597623ea8e9",
+  "position": {
+    "x": 74.605456432754266,
+    "y": 125.14463659687812,
+    "z": 1000,
+    "height": 283.98205996983882,
+    "width": 734.0214261932274,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dVeiculoAtual"
+                    }
+                  },
+                  "Property": "Perfil_Deslocamento"
+                }
+              },
+              "queryRef": "dVeiculoAtual.Perfil_Deslocamento",
+              "nativeQueryRef": "Perfil_Deslocamento",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Basic'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c0b7a889490dc298a0c1",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dVeiculoAtual"
+              }
+            },
+            "Property": "Perfil_Deslocamento"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}

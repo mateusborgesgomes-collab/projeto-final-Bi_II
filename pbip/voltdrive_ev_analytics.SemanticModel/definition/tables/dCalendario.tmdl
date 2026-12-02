@@ -1,0 +1,102 @@
+table dCalendario
+	lineageTag: 9a0c633e-6bf0-4232-a6db-5d05dad698df
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 25622a92-d442-467e-a23d-2f0d734bca28
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano
+		formatString: 0
+		lineageTag: 3611af6a-74a7-43d9-a98c-5fa936a9f0a2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Semestre
+		lineageTag: 8889521a-75e7-4298-b041-a773924baa01
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Semestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: db927537-c56f-470c-8eab-fad4574c3150
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Num
+		formatString: 0
+		lineageTag: 5216952f-b63f-4ba8-9b5f-d0ad01313533
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Num]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Nome
+		lineageTag: e95d6374-3ff9-4784-a671-220561429311
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Nome]
+		sortByColumn: Mes_Num
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes_Abrev
+		lineageTag: 22c7ec9e-d8c6-4f7c-b666-6e09acec9225
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes_Abrev]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ano_Mes
+		lineageTag: eb22867a-5f7b-4903-b196-dac6670b4c77
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Ano_Mes]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia_Semana
+		lineageTag: 1bedeeeb-9719-414d-8400-1a34bb251074
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia_Semana]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dCalendario = calculated
+		mode: import
+		source =
+				
+				VAR DataMin = DATE(2023, 1, 1)
+				VAR DataMax = DATE(2025, 12, 31)
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR(DataMin, DataMax),
+				    "Ano", YEAR([Date]),
+				    "Semestre", "S" & ROUNDUP(MONTH([Date]) / 6, 0),
+				    "Trimestre", "T" & QUARTER([Date]),
+				    "Mes_Num", MONTH([Date]),
+				    "Mes_Nome", FORMAT([Date], "mmmm", "pt-BR"),
+				    "Mes_Abrev", FORMAT([Date], "mmm", "pt-BR"),
+				    "Ano_Mes", FORMAT([Date], "YYYY-MM"),
+				    "Dia_Semana", FORMAT([Date], "dddd", "pt-BR")
+				)
+
+	annotation PBI_Id = 2b36636a63334b1b926abee7efa31c4e
+

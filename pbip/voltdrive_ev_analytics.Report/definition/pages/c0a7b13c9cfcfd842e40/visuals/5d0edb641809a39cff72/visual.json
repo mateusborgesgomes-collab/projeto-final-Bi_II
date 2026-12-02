@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5d0edb641809a39cff72",
+  "position": {
+    "x": 0,
+    "y": 827.879903640886,
+    "z": 4000,
+    "height": 170.87056150727588,
+    "width": 608.87678959634934,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Medidas"
+                    }
+                  },
+                  "Property": "Taxa Risco Ansiedade Autonomia %"
+                }
+              },
+              "queryRef": "_Medidas.Taxa Risco Ansiedade Autonomia %",
+              "nativeQueryRef": "Taxa Risco Ansiedade Autonomia %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,7 @@
+role Gerente_Regional_Urbano
+	modelPermission: read
+
+	tablePermission dPerfilDemografico = [tipo_cidade] = "Urban"
+
+	annotation PBI_Id = ec05304aca2d43c99f5740c14b73b14d
+

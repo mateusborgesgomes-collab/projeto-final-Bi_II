@@ -1,0 +1,138 @@
+table _Medidas
+	lineageTag: c8a17003-434d-4d2a-9292-97dd021f06ab
+
+	measure 'Total Entrevistados' = COUNTROWS(fPesquisaEV)
+		formatString: 0
+		lineageTag: 3a662f08-e8e7-4d8b-861b-5e27ce733209
+
+	measure 'Total Comprara EV' = SUM(fPesquisaEV[Flag_Compra_EV])
+		formatString: 0
+		lineageTag: 40a8d02b-ab60-4b76-bada-a5dfd56ec9ff
+
+	measure 'Total Nao Comprara EV' = [Total Entrevistados] - [Total Comprara EV]
+		formatString: 0
+		lineageTag: f1925fc7-930b-4a57-98a3-f6b9bda1baf1
+
+	measure 'Media Renda Anual USD' = AVERAGE(fPesquisaEV[renda_anual_usd])
+		lineageTag: d034e7ae-9225-4c9e-a434-866bcc1e799b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Media Deslocamento Diario km' = AVERAGE(fPesquisaEV[deslocamento_diario_km])
+		lineageTag: 0f8f8b63-924a-47ac-8c81-0c040c1556da
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Indice Cobertura Recarga' = AVERAGE(fPesquisaEV[estacoes_perto_casa]) + AVERAGE(fPesquisaEV[estacoes_perto_trabalho])
+		lineageTag: d9f2fd4d-8fd7-4bb0-9c80-df2e114a26a4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Taxa Intencao Compra %' =
+			
+			// Percentual de entrevistados que afirmaram intenção de compra de EV
+			DIVIDE([Total Comprara EV], [Total Entrevistados], 0)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 8d0ae7a5-b8c6-4f24-8fe3-6494feb48906
+
+	measure 'Taxa Prontidao Home Charging %' = ```
+			
+			// Percentual de consumidores que possuem infraestrutura para carregar em casa
+			VAR ComCarregamento = 
+			    CALCULATE(
+			        [Total Entrevistados],
+			        dFatoresInfra[carregamento_casa] = "Yes"
+			    )
+			RETURN
+			DIVIDE(ComCarregamento, [Total Entrevistados], 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 2bfd0f40-c4d4-42be-984b-280d5ccbe9ee
+
+	measure 'Taxa Conversao com Subsidio %' =
+			
+			// Taxa de intenção de compra especificamente no grupo com subsídio governamental
+			CALCULATE(
+			    [Taxa Intencao Compra %],
+			    dFatoresInfra[subsidio_disponivel] = "Yes"
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 3aa074cf-6d0c-43a4-a062-c76f565d73ed
+
+	measure 'Taxa Risco Ansiedade Autonomia %' = ```
+			
+			// Percentual de respondentes com ansiedade média ou alta quanto à bateria
+			VAR GrupoRisco = 
+			    CALCULATE(
+			        [Total Entrevistados],
+			        dFatoresInfra[ansiedade_autonomia] IN {"High", "Medium"}
+			    )
+			RETURN
+			DIVIDE(GrupoRisco, [Total Entrevistados], 0)
+			```
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: 33057964-fa48-4ac9-8e3b-a07723f515f3
+
+	measure 'Gap Conversao Subsidio pp' = ```
+			
+			// Diferença em pontos percentuais na conversão entre quem tem e não tem subsídio
+			VAR SemSubsidio = 
+			    CALCULATE(
+			        [Taxa Intencao Compra %],
+			        dFatoresInfra[subsidio_disponivel] = "No"
+			    )
+			RETURN
+			[Taxa Conversao com Subsidio %] - SemSubsidio
+			```
+		lineageTag: 1bd51ee1-15c2-4dea-93d8-682a58979797
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Leads Qualificados YTD' =
+			
+			// Acumulado no ano (Year-to-Date) de potenciais compradores de EV
+			TOTALYTD([Total Comprara EV], dCalendario[Date])
+		formatString: 0
+		lineageTag: c4e7106e-7fe3-456e-8ac4-637eee860ce4
+
+	measure 'Leads Qualificados Ano Anterior' =
+			
+			// Volume de potenciais compradores no mesmo período do ano anterior
+			CALCULATE([Total Comprara EV], SAMEPERIODLASTYEAR(dCalendario[Date]))
+		formatString: 0
+		lineageTag: 11105d2a-98ce-4416-b0ab-d8ae27e91a93
+
+	measure 'Variacao YoY Leads %' =
+			
+			// Crescimento percentual Year-over-Year de potenciais compradores
+			DIVIDE(
+			    [Total Comprara EV] - [Leads Qualificados Ano Anterior],
+			    [Leads Qualificados Ano Anterior],
+			    0
+			)
+		formatString: 0.00%;-0.00%;0.00%
+		lineageTag: d79e9fc5-f074-4eb9-b411-172d646bb2bf
+
+	measure 'Media Movel 3M Leads' =
+			
+			// Média móvel trimestral de potenciais compradores para suavizar sazonalidade
+			CALCULATE(
+			    AVERAGEX(VALUES(dCalendario[Ano_Mes]), [Total Comprara EV]),
+			    DATESINPERIOD(dCalendario[Date], MAX(dCalendario[Date]), -3, MONTH)
+			)
+		lineageTag: 9440ad79-ce1a-4274-b164-7034c7a40abb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Medidas = m
+		mode: import
+		source =
+				let
+				    Fonte = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"Coluna 1" = _t]),
+				    #"Tipo Alterado" = Table.TransformColumnTypes(Fonte,{{"Coluna 1", type text}}),
+				    #"Colunas Removidas" = Table.RemoveColumns(#"Tipo Alterado",{"Coluna 1"})
+				in
+				    #"Colunas Removidas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,44 @@
+table dVeiculoAtual
+	lineageTag: d1575efe-a624-4ea7-a87d-9c623cd14e75
+
+	column tipo_veiculo_atual
+		dataType: string
+		lineageTag: a55dd276-5594-4adc-ba4a-51e7d8906b3e
+		summarizeBy: none
+		sourceColumn: tipo_veiculo_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column Perfil_Deslocamento
+		dataType: string
+		lineageTag: 1d6286e2-6392-4d6f-890b-d46e9913046a
+		summarizeBy: none
+		sourceColumn: Perfil_Deslocamento
+
+		annotation SummarizationSetBy = Automatic
+
+	column SK_Veiculo
+		dataType: int64
+		formatString: 0
+		lineageTag: 4ff96da7-2913-4d0b-9918-77fa661c1339
+		summarizeBy: none
+		sourceColumn: SK_Veiculo
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dVeiculoAtual = m
+		mode: import
+		source =
+				let
+				    Fonte = stg_EV,
+				    #"Outras Colunas Removidas" = Table.SelectColumns(Fonte,{"tipo_veiculo_atual", "Perfil_Deslocamento"}),
+				    #"Duplicatas Removidas" = Table.Distinct(#"Outras Colunas Removidas"),
+				    #"Índice Adicionado" = Table.AddIndexColumn(#"Duplicatas Removidas", "Índice", 0, 1, Int64.Type),
+				    #"Colunas Renomeadas" = Table.RenameColumns(#"Índice Adicionado",{{"Índice", "SK_Veiculo"}})
+				in
+				    #"Colunas Renomeadas"
+
+	annotation PBI_NavigationStepName = Navegação
+
+	annotation PBI_ResultType = Table
+

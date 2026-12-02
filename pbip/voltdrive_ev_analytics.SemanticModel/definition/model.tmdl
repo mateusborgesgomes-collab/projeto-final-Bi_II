@@ -1,0 +1,28 @@
+model Model
+	culture: pt-BR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: pt-BR
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["stg_EV","dPerfilDemografico","dVeiculoAtual","dFatoresInfra","fPesquisaEV","_Medidas"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table dPerfilDemografico
+ref table dVeiculoAtual
+ref table dFatoresInfra
+ref table fPesquisaEV
+ref table dCalendario
+ref table _Medidas
+
+ref role Diretoria_Executiva
+ref role Gerente_Regional_Interior
+ref role Gerente_Regional_Urbano
+
+ref cultureInfo pt-BR
+

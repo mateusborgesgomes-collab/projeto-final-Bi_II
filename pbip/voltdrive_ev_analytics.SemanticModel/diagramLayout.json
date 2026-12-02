@@ -1,0 +1,100 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 1.4705882352941175
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 886.93859854973084,
+            "y": 579.97611515388144
+          },
+          "nodeIndex": "dFatoresInfra",
+          "nodeLineageTag": "94d24bcc-0bd5-4492-aca0-abc2f5e6fbeb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 349.1764705882353,
+            "y": 332.26473393125764
+          },
+          "nodeIndex": "dPerfilDemografico",
+          "nodeLineageTag": "bffecafa-a4cc-4617-9c16-e81be1df90e4",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 700.8802232363953,
+            "y": 0
+          },
+          "nodeIndex": "dVeiculoAtual",
+          "nodeLineageTag": "d1575efe-a624-4ea7-a87d-9c623cd14e75",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 809.078954481124,
+            "y": 212.98143475246422
+          },
+          "nodeIndex": "fPesquisaEV",
+          "nodeLineageTag": "651a7ef9-9442-4c59-9cb6-aaeafa43e883",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1277.9974220791426,
+            "y": 182.87041051811715
+          },
+          "nodeIndex": "dCalendario",
+          "nodeLineageTag": "9a0c633e-6bf0-4232-a6db-5d05dad698df",
+          "size": {
+            "height": 200,
+            "width": 199
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1177.8209514909072,
+            "y": 337.98805757694072
+          },
+          "nodeIndex": "_Medidas",
+          "nodeLineageTag": "c8a17003-434d-4d2a-9292-97dd021f06ab",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 68,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}
